@@ -1,0 +1,387 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NexusOS - Glassmorphic Android-style Design System */
+
+@layer base {
+  :root {
+    /* Core palette - Deep space with neon accents */
+    --background: 230 25% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 20% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 20% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon cyan primary */
+    --primary: 185 100% 50%;
+    --primary-foreground: 230 25% 8%;
+
+    /* Electric purple secondary */
+    --secondary: 270 80% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Subtle glass surfaces */
+    --muted: 230 20% 18%;
+    --muted-foreground: 210 20% 70%;
+
+    /* Accent - Hot pink */
+    --accent: 330 90% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 20% 25%;
+    --input: 230 20% 20%;
+    --ring: 185 100% 50%;
+
+    --radius: 1rem;
+
+    /* Glassmorphism tokens */
+    --glass-bg: 230 25% 12% / 0.6;
+    --glass-border: 210 40% 98% / 0.1;
+    --glass-blur: 20px;
+    --glass-glow: 185 100% 50% / 0.2;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(185 100% 50%), hsl(270 80% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(330 90% 60%), hsl(270 80% 60%));
+    --gradient-dark: linear-gradient(180deg, hsl(230 25% 8%), hsl(230 25% 4%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(185 100% 50% / 0.3);
+    --shadow-soft: 0 8px 32px hsl(230 25% 4% / 0.5);
+    --shadow-inset: inset 0 1px 0 hsl(210 40% 98% / 0.1);
+
+    /* Neon glow shadows */
+    --neon-cyan: 0 0 10px hsl(185 100% 50% / 0.5), 0 0 20px hsl(185 100% 50% / 0.3), 0 0 40px hsl(185 100% 50% / 0.2);
+    --neon-purple: 0 0 10px hsl(270 80% 60% / 0.5), 0 0 20px hsl(270 80% 60% / 0.3), 0 0 40px hsl(270 80% 60% / 0.2);
+    --neon-pink: 0 0 10px hsl(330 90% 60% / 0.5), 0 0 20px hsl(330 90% 60% / 0.3), 0 0 40px hsl(330 90% 60% / 0.2);
+
+    /* Sidebar */
+    --sidebar-background: 230 25% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 230 25% 8%;
+    --sidebar-accent: 270 80% 60%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 20% 20%;
+    --sidebar-ring: 185 100% 50%;
+
+    /* Success/Warning/Info */
+    --success: 150 80% 45%;
+    --warning: 45 100% 55%;
+    --info: 200 100% 55%;
+
+    /* Taskbar */
+    --taskbar-bg: 230 25% 6%;
+    --taskbar-height: 60px;
+  }
+
+  .dark {
+    /* Already dark theme by default */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    /* Prevent pull-to-refresh on mobile */
+    overscroll-behavior: none;
+  }
+
+  /* Hide scrollbars but allow scrolling */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Glassmorphism base */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-inset), var(--shadow-soft);
+  }
+
+  .glass-hover {
+    @apply glass transition-all duration-300;
+  }
+  .glass-hover:hover {
+    background: hsl(230 25% 15% / 0.7);
+    border-color: hsl(185 100% 50% / 0.3);
+    box-shadow: var(--shadow-glow), var(--shadow-inset);
+  }
+
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: var(--neon-cyan);
+  }
+
+  .neon-glow-purple {
+    box-shadow: var(--neon-purple);
+  }
+
+  .neon-glow-pink {
+    box-shadow: var(--neon-pink);
+  }
+
+  .neon-glow-subtle {
+    box-shadow: 0 0 8px hsl(185 100% 50% / 0.3);
+  }
+
+  /* Animated neon border */
+  @keyframes neon-border-pulse {
+    0%, 100% {
+      box-shadow: 
+        inset 0 0 10px hsl(185 100% 50% / 0.1),
+        0 0 10px hsl(185 100% 50% / 0.3),
+        0 0 20px hsl(185 100% 50% / 0.2);
+      border-color: hsl(185 100% 50% / 0.4);
+    }
+    50% {
+      box-shadow: 
+        inset 0 0 15px hsl(185 100% 50% / 0.2),
+        0 0 20px hsl(185 100% 50% / 0.5),
+        0 0 40px hsl(270 80% 60% / 0.3),
+        0 0 60px hsl(185 100% 50% / 0.2);
+      border-color: hsl(185 100% 50% / 0.6);
+    }
+  }
+
+  .neon-border-animated {
+    animation: neon-border-pulse 2s ease-in-out infinite;
+  }
+
+  /* Neon text glow */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(185 100% 50% / 0.5), 0 0 40px hsl(185 100% 50% / 0.3);
+  }
+
+  .text-glow-accent {
+    text-shadow: 0 0 20px hsl(330 90% 60% / 0.5), 0 0 40px hsl(330 90% 60% / 0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Drawer styles */
+  .drawer {
+    @apply fixed glass transition-transform duration-300 ease-out z-50;
+  }
+
+  .drawer-left {
+    @apply left-0 top-0 h-full w-80 -translate-x-full;
+    border-right: 1px solid hsl(185 100% 50% / 0.2);
+  }
+  .drawer-left.open {
+    @apply translate-x-0;
+    animation: neon-border-pulse 2s ease-in-out infinite;
+  }
+
+  .drawer-right {
+    @apply right-0 top-0 h-full w-80 translate-x-full;
+    border-left: 1px solid hsl(270 80% 60% / 0.2);
+  }
+  .drawer-right.open {
+    @apply translate-x-0;
+    box-shadow: 
+      inset 0 0 10px hsl(270 80% 60% / 0.1),
+      -10px 0 30px hsl(270 80% 60% / 0.2);
+  }
+
+  .drawer-top {
+    @apply top-0 left-0 right-0 h-96 -translate-y-full;
+    border-bottom: 1px solid hsl(330 90% 60% / 0.2);
+  }
+  .drawer-top.open {
+    @apply translate-y-0;
+    box-shadow: 
+      inset 0 0 10px hsl(330 90% 60% / 0.1),
+      0 10px 30px hsl(330 90% 60% / 0.2);
+  }
+
+  /* Taskbar with neon glow */
+  .taskbar {
+    @apply fixed bottom-0 left-0 right-0 glass flex items-center justify-between px-4;
+    height: var(--taskbar-height);
+    background: hsl(var(--taskbar-bg));
+    border-top: 1px solid hsl(185 100% 50% / 0.3);
+    box-shadow: 
+      0 -2px 20px hsl(185 100% 50% / 0.2),
+      0 -5px 40px hsl(270 80% 60% / 0.1);
+  }
+
+  /* App icons */
+  .app-icon {
+    @apply relative flex flex-col items-center justify-center p-3 rounded-2xl glass-hover cursor-pointer;
+    width: 72px;
+    height: 72px;
+  }
+
+  .app-icon-small {
+    @apply relative flex items-center justify-center p-2 rounded-xl glass-hover cursor-pointer;
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-icon-small:active {
+    transform: scale(0.95);
+    box-shadow: var(--neon-cyan);
+  }
+
+  /* Pulse animation for AI processing */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(185 100% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(185 100% 50% / 0.6), 0 0 60px hsl(270 80% 60% / 0.3);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Shimmer effect */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(230 25% 15%) 0%,
+      hsl(230 25% 25%) 50%,
+      hsl(230 25% 15%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Scanning line effect */
+  @keyframes scan-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .scan-line {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+  }
+  .scan-line::after {
+    content: '';
+    @apply absolute left-0 right-0 h-[2px];
+    background: linear-gradient(90deg, transparent, hsl(185 100% 50% / 0.5), transparent);
+    animation: scan-line 3s linear infinite;
+  }
+
+  /* Input styling */
+  .input-glass {
+    @apply glass rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all;
+  }
+
+  .input-glass:focus {
+    box-shadow: 0 0 20px hsl(185 100% 50% / 0.3), inset 0 0 10px hsl(185 100% 50% / 0.1);
+  }
+
+  /* Button variants */
+  .btn-neon {
+    @apply relative overflow-hidden rounded-xl px-6 py-3 font-medium transition-all duration-300;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 20px hsl(185 100% 50% / 0.3);
+  }
+  .btn-neon:hover {
+    box-shadow: 0 0 30px hsl(185 100% 50% / 0.5), 0 0 60px hsl(270 80% 60% / 0.3);
+    transform: translateY(-2px);
+  }
+  .btn-neon:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-glass {
+    @apply glass-hover rounded-xl px-6 py-3 font-medium;
+  }
+
+  /* AI processing indicator */
+  @keyframes ai-thinking {
+    0%, 100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  .ai-processing {
+    animation: ai-thinking 1.5s ease-in-out infinite;
+    box-shadow: var(--neon-cyan);
+  }
+}
+
+/* PWA safe areas */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .taskbar {
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(var(--taskbar-height) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Touch feedback */
+@media (pointer: coarse) {
+  .glass-hover:active {
+    transform: scale(0.98);
+    transition: transform 0.1s;
+  }
+  
+  .btn-neon:active {
+    transform: scale(0.96);
+  }
+}
